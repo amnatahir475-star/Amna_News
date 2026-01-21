@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    </head>
+
+<body>
+    
+
+    <div id="allNews"></div>
+    
+
+    <script>
+        let allNews = fetch('https://newsapi.org/v2/everything?q=tesla&from=2025-12-21&sortBy=publishedAt&apiKey=e8cc9efeaf674e42a2ca6df227736aa4')
+        .then(data=>data.json())
+        .then(data=> {
+            data.articles.map((data)=>{
+                     document.getElementById('allNews').innerHTML +=
+                     `
+                     
+ <div class="news">
+    <img src=${data.urlToImage} id="urlToImage" alt="">
+    <div>
+        <span id="author">${data.author}</span>
+        <span  id="date"> ${data.publishedAt} </span>
+    </div>
+
+    <h1 id="title">${data.title}</h1>
+    <h5 id="des">${data.description}</h5>
+    <a href=${data.url} id="url">LearnMore</a>
+
+ </div>
+                     `
+            })
+        })
+
+
+
+
+
+        const leaves = ["🍁","🍂","🍃"];
+
+function createLeaf() {
+    const leaf = document.createElement("div");
+    leaf.classList.add("leaf");
+    leaf.innerText = leaves[Math.floor(Math.random() * leaves.length)];
+    leaf.style.left = Math.random() * window.innerWidth + "px";
+    leaf.style.animationDuration = 5 + Math.random() * 5 + "s";
+    leaf.style.fontSize = 20 + Math.random() * 20 + "px";
+
+    document.body.appendChild(leaf);
+
+    setTimeout(() => {
+        leaf.remove();
+    }, 10000);
+}
+
+setInterval(createLeaf, 400);   
+    </script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+/* ===== AUTUMN BACKGROUND ===== */
+body {
+    background: linear-gradient(180deg, #3e1f0d, #8b4513, #c97c3d);
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: #fff;
+}
+
+/* ===== FALLING LEAVES ===== */
+.leaf {
+    position: fixed;
+    top: -50px;
+    font-size: 24px;
+    animation: fall linear infinite;
+    opacity: 0.8;
+    z-index: 1;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateX(0) translateY(0) rotate(0deg);
+    }
+    100% {
+        transform: translateX(100px) translateY(110vh) rotate(360deg);
+    }
+}
+
+/* ===== GRID CONTAINER ===== */
+#allNews {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+    padding: 40px;
+    position: relative;
+    z-index: 2;
+}
+
+/* ===== NEWS CARD ===== */
+.news {
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(6px);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    transform: translateY(20px);
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.news:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+}
+
+@keyframes fadeUp {
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* ===== IMAGE ===== */
+.news img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+/* ===== CONTENT ===== */
+.news div {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 15px;
+    font-size: 0.8rem;
+    color: #ffddb8;
+}
+
+.news h1 {
+    font-size: 1.1rem;
+    padding: 0 15px;
+    margin-top: 5px;
+}
+
+.news h5 {
+    font-size: 0.9rem;
+    padding: 10px 15px;
+    font-weight: normal;
+    color: #f1e3d3;
+}
+
+/* ===== LINK ===== */
+.news a {
+    display: block;
+    margin: 15px;
+    padding: 10px;
+    text-align: center;
+    background: #d2691e;
+    color: #fff;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background 0.3s ease;
+}
+
+.news a:hover {
+    background: #ff7f2a;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 600px) {
+    #allNews {
+        padding: 20px;
+    }
+}
